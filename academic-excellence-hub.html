@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Academic Excellence Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0b0f1a;
+    --surface: #131929;
+    --surface2: #1a2238;
+    --border: #1f2d47;
+    --accent: #3b82f6;
+    --accent2: #06d6a0;
+    --accent3: #f59e0b;
+    --danger: #ef4444;
+    --text: #e8edf5;
+    --muted: #6b7fa3;
+    --card: #161e30;
+  }
+  .light {
+    --bg: #f0f4ff;
+    --surface: #ffffff;
+    --surface2: #e8edf7;
+    --border: #d0d9ee;
+    --text: #0d1526;
+    --muted: #5a6a8a;
+    --card: #ffffff;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background 0.3s, color 0.3s;
+  }
+  /* GRAIN OVERLAY */
+  body::before {
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events:none;
+    z-index:0;
+    opacity:0.4;
+  }
+
+  /* NAV */
+  nav {
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position:sticky; top:0; z-index:100;
+    backdrop-filter: blur(12px);
+  }
+  .logo { display:flex; align-items:center; gap:10px; }
+  .logo-icon {
+    width:38px; height:38px; border-radius:10px;
+    background: linear-gradient(135deg,#3b82f6,#06d6a0);
+    display:flex; align-items:center; justify-content:center;
+    font-size:18px; font-weight:800; color:#fff;
+    box-shadow: 0 4px 14px rgba(59,130,246,0.4);
+  }
+  .logo-text { font-size:14px; font-weight:700; line-height:1.2; }
+  .logo-sub { font-size:10px; color:var(--muted); font-weight:400; }
+  .nav-right { display:flex; align-items:center; gap:10px; }
+  .btn-icon {
+    width:36px; height:36px; border-radius:8px;
+    border:1px solid var(--border);
+    background:var(--surface2);
+    color:var(--text);
+    cursor:pointer; font-size:16px;
+    display:flex; align-items:center; justify-content:center;
+    transition: all 0.2s;
+  }
+  .btn-icon:hover { border-color:var(--accent); color:var(--accent); }
+  .badge {
+    background: var(--accent);
+    color:#fff; font-size:9px; font-weight:700;
+    padding:2px 6px; border-radius:20px;
+  }
+  .badge.admin { background: var(--accent3); color:#000; }
+
+  /* TABS */
+  .tabs {
+    display:flex; gap:4px; padding:16px 24px 0;
+    border-bottom:1px solid var(--border);
+    overflow-x:auto;
+    background: var(--surface);
+  }
+  .tab {
+    padding:10px 18px; font-size:13px; font-weight:600;
+    border:none; background:transparent; color:var(--muted);
+    cursor:pointer; border-bottom:2px solid transparent;
+    white-space:nowrap; transition:all 0.2s;
+  }
+  .tab.active { color:var(--accent); border-bottom-color:var(--accent); }
+  .tab:hover { color:var(--text); }
+
+  /* MAIN */
+  .main { padding:20px 24px; max-width:900px; margin:0 auto; position:relative; z-index:1; }
+  .page { display:none; }
+  .page.active { display:block; animation: fadeUp 0.3s ease; }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(12px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  /* CARDS */
+  .card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:20px;
+    margin-bottom:16px;
+  }
+  .card-title {
+    font-size:13px; font-weight:700; color:var(--muted);
+    text-transform:uppercase; letter-spacing:0.08em;
+    margin-bottom:14px; display:flex; align-items:center; gap:8px;
+  }
+
+  /* JOIN ROOM */
+  .join-hero {
+    background: linear-gradient(135deg, #0f1f3d 0%, #0b2a1f 100%);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:32px 24px;
+    text-align:center;
+    margin-bottom:20px;
+    position:relative; overflow:hidden;
+  }
+  .join-hero::before {
+    content:'';
+    position:absolute; top:-60px; right:-60px;
+    width:200px; height:200px; border-radius:50%;
+    background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%);
+  }
+  .join-hero h1 { font-size:22px; font-weight:800; margin-bottom:6px; }
+  .join-hero p { font-size:13px; color:var(--muted); margin-bottom:20px; }
+  .join-status {
+    display:inline-flex; align-items:center; gap:6px;
+    background:rgba(6,214,160,0.1); border:1px solid rgba(6,214,160,0.3);
+    padding:6px 14px; border-radius:20px; font-size:12px; color:var(--accent2);
+    margin-bottom:20px;
+  }
+  .dot-live { width:7px; height:7px; background:var(--accent2); border-radius:50%; animation:pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+  .btn {
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:12px 24px; border-radius:12px;
+    font-family:'Sora',sans-serif; font-size:14px; font-weight:600;
+    cursor:pointer; border:none; transition:all 0.2s;
+  }
+  .btn-primary { background:var(--accent); color:#fff; box-shadow:0 4px 14px rgba(59,130,246,0.35); }
+  .btn-primary:hover { background:#2563eb; transform:translateY(-1px); box-shadow:0 6px 20px rgba(59,130,246,0.45); }
+  .btn-success { background:var(--accent2); color:#000; }
+  .btn-success:hover { background:#04b885; }
+  .btn-danger { background:var(--danger); color:#fff; }
+  .btn-outline {
+    background:transparent; color:var(--text);
+    border:1px solid var(--border);
+  }
+  .btn-outline:hover { border-color:var(--accent); color:var(--accent); }
+  .btn-sm { padding:8px 16px; font-size:12px; border-radius:8px; }
+  .btn-full { width:100%; }
+
+  /* ROOM GRID */
+  .room-actions { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; }
+  .room-card {
+    background:var(--surface2);
+    border:1px solid var(--border);
+    border-radius:14px; padding:16px; text-align:left;
+    cursor:pointer; transition:all 0.2s;
+  }
+  .room-card:hover { border-color:var(--accent); transform:translateY(-2px); }
+  .room-card .icon { font-size:24px; margin-bottom:8px; }
+  .room-card h3 { font-size:13px; font-weight:700; }
+  .room-card p { font-size:11px; color:var(--muted); margin-top:2px; }
+
+  /* TIMER */
+  .timer-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; margin-bottom:16px; }
+  .timer-display {
+    font-family:'DM Mono',monospace;
+    font-size:42px; font-weight:500;
+    text-align:center; padding:16px;
+    background:var(--surface2); border-radius:12px;
+    margin-bottom:14px;
+    letter-spacing:2px;
+    color: var(--accent2);
+  }
+  .timer-display.warning { color: var(--accent3); animation: timerPulse 1s infinite; }
+  .timer-display.ending { color: var(--danger); animation: timerPulse 0.5s infinite; }
+  @keyframes timerPulse { 0%,100%{opacity:1;} 50%{opacity:0.6;} }
+  .timer-controls { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+  .time-presets { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+  .preset-btn {
+    padding:6px 12px; border-radius:8px; font-size:11px; font-weight:600;
+    border:1px solid var(--border); background:var(--surface2); color:var(--text);
+    cursor:pointer; transition:all 0.2s;
+  }
+  .preset-btn:hover, .preset-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+
+  /* ANNOUNCEMENTS */
+  .announcement {
+    background:var(--surface2); border-left:3px solid var(--accent);
+    border-radius:0 10px 10px 0; padding:14px; margin-bottom:10px;
+  }
+  .announcement.important { border-left-color: var(--accent3); }
+  .ann-meta { font-size:11px; color:var(--muted); margin-bottom:4px; }
+  .ann-text { font-size:13px; }
+  .ann-input { width:100%; padding:12px; background:var(--surface2); border:1px solid var(--border); border-radius:10px; color:var(--text); font-family:'Sora',sans-serif; font-size:13px; resize:vertical; min-height:70px; }
+  .ann-input:focus { outline:none; border-color:var(--accent); }
+
+  /* SCHEDULE */
+  .schedule-item {
+    display:flex; align-items:center; gap:14px;
+    background:var(--surface2); border-radius:12px; padding:14px;
+    margin-bottom:10px; border:1px solid var(--border);
+  }
+  .schedule-date {
+    background: linear-gradient(135deg, var(--accent), #06d6a0);
+    border-radius:10px; padding:8px 12px; text-align:center; min-width:52px;
+  }
+  .schedule-date .day { font-size:18px; font-weight:800; color:#fff; line-height:1; }
+  .schedule-date .month { font-size:9px; color:rgba(255,255,255,0.8); text-transform:uppercase; }
+  .schedule-info h3 { font-size:13px; font-weight:600; }
+  .schedule-info p { font-size:11px; color:var(--muted); margin-top:2px; }
+  .schedule-tag {
+    margin-left:auto; padding:4px 10px;
+    border-radius:20px; font-size:10px; font-weight:700;
+    background:rgba(59,130,246,0.15); color:var(--accent);
+  }
+
+  /* FILES SHARE */
+  .file-drop {
+    border:2px dashed var(--border); border-radius:14px;
+    padding:30px; text-align:center; cursor:pointer;
+    transition:all 0.2s; margin-bottom:14px;
+  }
+  .file-drop:hover, .file-drop.dragover { border-color:var(--accent); background:rgba(59,130,246,0.05); }
+  .file-drop .icon { font-size:32px; margin-bottom:8px; }
+  .file-drop p { font-size:13px; color:var(--muted); }
+  .file-drop strong { color:var(--accent); }
+  .file-list { display:flex; flex-direction:column; gap:8px; }
+  .file-item {
+    display:flex; align-items:center; gap:12px;
+    background:var(--surface2); border-radius:10px; padding:12px;
+    border:1px solid var(--border);
+  }
+  .file-item .file-icon { font-size:22px; }
+  .file-item .file-info { flex:1; min-width:0; }
+  .file-item .file-name { font-size:12px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .file-item .file-size { font-size:10px; color:var(--muted); }
+  .file-item .file-del { background:none; border:none; color:var(--danger); cursor:pointer; font-size:16px; }
+
+  /* POLL */
+  .poll-option {
+    display:flex; align-items:center; gap:10px;
+    background:var(--surface2); border:1px solid var(--border);
+    border-radius:10px; padding:12px; margin-bottom:8px; cursor:pointer;
+    transition:all 0.2s; position:relative; overflow:hidden;
+  }
+  .poll-option:hover { border-color:var(--accent); }
+  .poll-option.voted { border-color:var(--accent2); }
+  .poll-bar {
+    position:absolute; left:0; top:0; height:100%;
+    background:rgba(6,214,160,0.1); border-radius:10px;
+    transition: width 0.5s ease;
+  }
+  .poll-label { font-size:13px; font-weight:500; position:relative; z-index:1; }
+  .poll-pct { margin-left:auto; font-size:12px; font-weight:700; color:var(--accent2); position:relative; z-index:1; }
+  .input-row { display:flex; gap:8px; margin-bottom:8px; }
+  input[type=text], input[type=datetime-local], input[type=number], select {
+    flex:1; padding:10px 14px;
+    background:var(--surface2); border:1px solid var(--border);
+    border-radius:10px; color:var(--text);
+    font-family:'Sora',sans-serif; font-size:13px;
+  }
+  input:focus, select:focus { outline:none; border-color:var(--accent); }
+
+  /* PARTICIPANTS */
+  .participant {
+    display:flex; align-items:center; gap:12px;
+    padding:10px 14px; border-radius:10px;
+    background:var(--surface2); margin-bottom:8px;
+    border:1px solid var(--border);
+  }
+  .avatar {
+    width:36px; height:36px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:13px; color:#fff; flex-shrink:0;
+  }
+  .participant-name { flex:1; font-size:13px; font-weight:600; }
+  .participant-role { font-size:10px; color:var(--muted); }
+  .participant-actions { display:flex; gap:6px; }
+  .mic-btn {
+    width:28px; height:28px; border-radius:6px;
+    border:1px solid var(--border); background:var(--surface);
+    cursor:pointer; font-size:13px;
+    display:flex; align-items:center; justify-content:center;
+    transition:all 0.2s;
+  }
+  .mic-btn.muted { background:rgba(239,68,68,0.1); border-color:var(--danger); }
+  .mic-btn:hover { border-color:var(--accent); }
+
+  /* RAISE HAND */
+  .raise-hand-btn {
+    position:fixed; bottom:24px; right:24px;
+    width:56px; height:56px; border-radius:50%;
+    background: linear-gradient(135deg, var(--accent3), #f97316);
+    border:none; cursor:pointer; font-size:24px;
+    box-shadow:0 4px 20px rgba(245,158,11,0.4);
+    transition:all 0.2s; z-index:50;
+  }
+  .raise-hand-btn:hover { transform:scale(1.1); }
+  .raise-hand-btn.raised { animation: handBounce 0.5s infinite alternate; }
+  @keyframes handBounce { from{transform:scale(1) rotate(-10deg);} to{transform:scale(1.15) rotate(10deg);} }
+
+  /* NOTIFICATION */
+  .notif {
+    position:fixed; top:80px; right:20px;
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:14px; padding:14px 18px;
+    box-shadow:0 8px 32px rgba(0,0,0,0.4);
+    z-index:200; font-size:13px; font-weight:600;
+    display:flex; align-items:center; gap:10px;
+    transform:translateX(120%); transition:transform 0.3s ease;
+    max-width:280px;
+  }
+  .notif.show { transform:translateX(0); }
+  .notif.warning { border-left:4px solid var(--accent3); }
+  .notif.success { border-left:4px solid var(--accent2); }
+  .notif.info { border-left:4px solid var(--accent); }
+
+  /* ADMIN PANEL */
+  .admin-toggle {
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 16px; background:var(--surface2);
+    border-radius:10px; margin-bottom:8px;
+    border:1px solid var(--border);
+  }
+  .admin-toggle label { font-size:13px; font-weight:500; }
+  .toggle {
+    width:42px; height:22px; border-radius:11px;
+    background:var(--border); position:relative; cursor:pointer;
+    transition: background 0.2s;
+  }
+  .toggle.on { background:var(--accent2); }
+  .toggle::after {
+    content:''; position:absolute; top:3px; left:3px;
+    width:16px; height:16px; border-radius:50%; background:#fff;
+    transition:left 0.2s;
+  }
+  .toggle.on::after { left:23px; }
+
+  /* GRID UTILS */
+  .flex { display:flex; }
+  .gap-8 { gap:8px; }
+  .gap-12 { gap:12px; }
+  .flex-wrap { flex-wrap:wrap; }
+  .mt-12 { margin-top:12px; }
+  .mb-12 { margin-bottom:12px; }
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width:4px; height:4px; }
+  ::-webkit-scrollbar-track { background:transparent; }
+  ::-webkit-scrollbar-thumb { background:var(--border); border-radius:4px; }
+
+  /* MODAL */
+  .modal-overlay {
+    position:fixed; inset:0; background:rgba(0,0,0,0.7);
+    z-index:300; display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none; transition:opacity 0.2s;
+  }
+  .modal-overlay.show { opacity:1; pointer-events:all; }
+  .modal {
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:20px; padding:24px; width:90%; max-width:420px;
+    transform:scale(0.95); transition:transform 0.2s;
+  }
+  .modal-overlay.show .modal { transform:scale(1); }
+  .modal h2 { font-size:16px; font-weight:700; margin-bottom:16px; }
+
+  /* EMPTY STATE */
+  .empty { text-align:center; padding:40px 20px; color:var(--muted); }
+  .empty .icon { font-size:40px; margin-bottom:10px; }
+  .empty p { font-size:13px; }
+
+  /* LIVE BADGE */
+  .live-badge {
+    display:inline-flex; align-items:center; gap:5px;
+    background:rgba(239,68,68,0.15); border:1px solid rgba(239,68,68,0.3);
+    color:#ef4444; padding:3px 10px; border-radius:20px;
+    font-size:10px; font-weight:700; text-transform:uppercase;
+  }
+
+  @media(max-width:600px) {
+    .main { padding:16px; }
+    .room-actions { grid-template-columns:1fr 1fr; }
+    .grid-2 { grid-template-columns:1fr; }
+    .join-hero h1 { font-size:18px; }
+    .timer-display { font-size:32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NOTIFICATION -->
+<div class="notif" id="notif">
+  <span id="notif-icon">🔔</span>
+  <span id="notif-text">Notification</span>
+</div>
+
+<!-- RAISE HAND (student) -->
+<button class="raise-hand-btn" id="raiseHandBtn" title="Raise Hand" onclick="toggleRaiseHand()">✋</button>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">A</div>
+    <div>
+      <div class="logo-text">Academic Excellence Hub</div>
+      <div class="logo-sub">Online Learning Platform</div>
+    </div>
+  </div>
+  <div class="nav-right">
+    <span class="badge admin" id="adminBadge" style="display:none">ADMIN</span>
+    <button class="btn-icon" onclick="toggleDark()" title="Toggle Theme">🌙</button>
+    <button class="btn-icon" onclick="openAdminLogin()" title="Admin Login">⚙️</button>
+  </div>
+</nav>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('home')">🏠 Home</button>
+  <button class="tab" onclick="switchTab('classroom')">🎥 Classroom</button>
+  <button class="tab" onclick="switchTab('files')">📁 Files</button>
+  <button class="tab" onclick="switchTab('schedule')">📅 Schedule</button>
+  <button class="tab" onclick="switchTab('poll')">📊 Poll</button>
+  <button class="tab" onclick="switchTab('admin')" id="adminTab" style="display:none">🛡️ Admin</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- HOME -->
+  <div class="page active" id="page-home">
+    <div class="join-hero">
+      <div class="join-status"><div class="dot-live"></div> Platform Active</div>
+      <h1>Welcome to Academic Excellence Hub 🎓</h1>
+      <p>Your online class hub for video, audio, file sharing & more.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="joinRoom('video')">🎥 Join Video Class</button>
+        <button class="btn btn-outline" onclick="joinRoom('audio')">🎤 Join Audio Only</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📢 Latest Announcements</div>
+      <div id="home-announcements">
+        <div class="announcement important">
+          <div class="ann-meta">Admin • Just now</div>
+          <div class="ann-text">📌 Welcome to Academic Excellence Hub! Use the tabs above to join class, share files, and more.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="margin-bottom:0">
+        <div class="card-title">👥 Online Now</div>
+        <div style="font-size:36px;font-weight:800;color:var(--accent2)" id="onlineCount">1</div>
+        <div style="font-size:12px;color:var(--muted)">participant(s)</div>
+      </div>
+      <div class="card" style="margin-bottom:0">
+        <div class="card-title">📅 Next Class</div>
+        <div style="font-size:13px;font-weight:600" id="nextClass">No class scheduled</div>
+        <div style="font-size:11px;color:var(--muted)" id="nextClassSub">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLASSROOM -->
+  <div class="page" id="page-classroom">
+    <div class="card">
+      <div class="card-title">🎥 Join Classroom</div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Tap a button to start or join the class. Works on iPhone, Android, and laptop.</p>
+      <div class="room-actions">
+        <div class="room-card" onclick="joinRoom('video')">
+          <div class="icon">🎥</div>
+          <h3>Video + Audio</h3>
+          <p>See and hear everyone</p>
+        </div>
+        <div class="room-card" onclick="joinRoom('audio')">
+          <div class="icon">🎤</div>
+          <h3>Audio Only</h3>
+          <p>Voice class, saves data</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIMER -->
+    <div class="timer-card">
+      <div class="card-title">⏱️ Class Timer</div>
+      <div class="time-presets">
+        <span class="preset-btn" onclick="setPreset(30)">30 min</span>
+        <span class="preset-btn" onclick="setPreset(45)">45 min</span>
+        <span class="preset-btn" onclick="setPreset(60)">1 hr</span>
+        <span class="preset-btn" onclick="setPreset(90)">1.5 hr</span>
+        <span class="preset-btn" onclick="setPreset(120)">2 hr</span>
+      </div>
+      <div class="input-row mb-12">
+        <input type="number" id="customMin" placeholder="Custom minutes" min="1" max="600"/>
+        <button class="btn btn-outline btn-sm" onclick="setCustomTimer()">Set</button>
+      </div>
+      <div class="timer-display" id="timerDisplay">00:00:00</div>
+      <div class="timer-controls">
+        <button class="btn btn-success btn-sm" onclick="startTimer()">▶ Start</button>
+        <button class="btn btn-outline btn-sm" onclick="pauseTimer()">⏸ Pause</button>
+        <button class="btn btn-outline btn-sm" onclick="resetTimer()">↺ Reset</button>
+      </div>
+    </div>
+
+    <!-- PARTICIPANTS -->
+    <div class="card">
+      <div class="card-title">👥 Participants <span class="badge" id="partCount">3</span></div>
+      <div id="participantList">
+        <div class="participant">
+          <div class="avatar" style="background:linear-gradient(135deg,#3b82f6,#06d6a0)">ME</div>
+          <div>
+            <div class="participant-name">You</div>
+            <div class="participant-role">Student</div>
+          </div>
+          <div class="participant-actions">
+            <div class="mic-btn" title="Mic">🎤</div>
+          </div>
+        </div>
+        <div class="participant">
+          <div class="avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">MO</div>
+          <div>
+            <div class="participant-name">Mr. Obed</div>
+            <div class="participant-role">Lecturer 👑</div>
+          </div>
+          <div class="participant-actions">
+            <div class="mic-btn" title="Mic">🎤</div>
+          </div>
+        </div>
+        <div class="participant">
+          <div class="avatar" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)">KA</div>
+          <div>
+            <div class="participant-name">Kwame A.</div>
+            <div class="participant-role">Student ✋ Raised hand</div>
+          </div>
+          <div class="participant-actions">
+            <div class="mic-btn muted" title="Muted">🔇</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FILES -->
+  <div class="page" id="page-files">
+    <div class="card">
+      <div class="card-title">📁 Share Files with Class</div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:14px">Upload PDFs, images, or documents. All students will be able to view them instantly.</p>
+      <div class="file-drop" id="fileDrop" onclick="document.getElementById('fileInput').click()" ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="dropFile(event)">
+        <div class="icon">📂</div>
+        <p><strong>Click to upload</strong> or drag & drop here</p>
+        <p style="font-size:11px;margin-top:4px">PDF, JPG, PNG, DOCX, PPTX supported</p>
+      </div>
+      <input type="file" id="fileInput" multiple accept=".pdf,.jpg,.jpeg,.png,.docx,.pptx,.mp4" style="display:none" onchange="handleFiles(event)"/>
+      <div class="file-list" id="fileList">
+        <div class="file-item">
+          <div class="file-icon">📄</div>
+          <div class="file-info">
+            <div class="file-name">EBS105 Chapter 3 Notes.pdf</div>
+            <div class="file-size">Shared by Admin • 1.2 MB</div>
+          </div>
+          <button class="file-del" onclick="removeFile(this)" title="Remove">🗑</button>
+        </div>
+        <div class="file-item">
+          <div class="file-icon">🖼️</div>
+          <div class="file-info">
+            <div class="file-name">Diagram - Social Structure.png</div>
+            <div class="file-size">Shared by Admin • 340 KB</div>
+          </div>
+          <button class="file-del" onclick="removeFile(this)" title="Remove">🗑</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">🔗 Quick Links</div>
+      <div class="input-row">
+        <input type="text" id="linkInput" placeholder="Paste a link (e.g. Google Docs, YouTube...)"/>
+        <button class="btn btn-primary btn-sm" onclick="addLink()">Add</button>
+      </div>
+      <div id="linkList" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <!-- SCHEDULE -->
+  <div class="page" id="page-schedule">
+    <div class="card" id="addScheduleCard" style="display:none">
+      <div class="card-title">➕ Add New Class</div>
+      <div class="input-row mb-12">
+        <input type="text" id="classTitle" placeholder="Class title (e.g. EBS 105 - Child Development)"/>
+      </div>
+      <div class="input-row mb-12">
+        <input type="datetime-local" id="classDateTime"/>
+      </div>
+      <div class="input-row mb-12">
+        <input type="text" id="classTopic" placeholder="Topic / Description (optional)"/>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="addSchedule()">📅 Add to Schedule</button>
+    </div>
+    <div class="card">
+      <div class="card-title">📅 Upcoming Classes</div>
+      <div id="scheduleList">
+        <div class="schedule-item">
+          <div class="schedule-date"><div class="day">28</div><div class="month">Apr</div></div>
+          <div class="schedule-info">
+            <h3>EBS 105 - Child Development</h3>
+            <p>🕘 9:00 AM • Topic: Cognitive Development</p>
+          </div>
+          <span class="schedule-tag">Tomorrow</span>
+        </div>
+        <div class="schedule-item">
+          <div class="schedule-date"><div class="day">30</div><div class="month">Apr</div></div>
+          <div class="schedule-info">
+            <h3>Elementary Algebra Review</h3>
+            <p>🕑 2:00 PM • Topic: Quadratic Equations</p>
+          </div>
+          <span class="schedule-tag">Upcoming</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POLL -->
+  <div class="page" id="page-poll">
+    <div class="card" id="createPollCard" style="display:none">
+      <div class="card-title">➕ Create Poll</div>
+      <div class="input-row mb-12">
+        <input type="text" id="pollQuestion" placeholder="Ask a question..."/>
+      </div>
+      <div id="pollOptionInputs">
+        <div class="input-row mb-12"><input type="text" class="poll-opt-input" placeholder="Option A"/></div>
+        <div class="input-row mb-12"><input type="text" class="poll-opt-input" placeholder="Option B"/></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-outline btn-sm" onclick="addPollOption()">+ Add Option</button>
+        <button class="btn btn-primary btn-sm" onclick="launchPoll()">🚀 Launch Poll</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">📊 Active Poll</div>
+      <div id="pollArea">
+        <div style="font-size:14px;font-weight:600;margin-bottom:14px" id="pollQ">Which topic should we cover next?</div>
+        <div id="pollOptions">
+          <div class="poll-option" onclick="vote(this,0)">
+            <div class="poll-bar" style="width:60%"></div>
+            <span class="poll-label">Child Cognitive Development</span>
+            <span class="poll-pct">60%</span>
+          </div>
+          <div class="poll-option" onclick="vote(this,1)">
+            <div class="poll-bar" style="width:40%"></div>
+            <span class="poll-label">Social Structure of Ghana</span>
+            <span class="poll-pct">40%</span>
+          </div>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px" id="pollVoteCount">5 votes</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN -->
+  <div class="page" id="page-admin">
+    <div class="card">
+      <div class="card-title">🛡️ Admin Controls</div>
+
+      <div class="admin-toggle">
+        <label>🎤 Mute All Students</label>
+        <div class="toggle" id="muteAllToggle" onclick="toggleSetting(this,'muteAll')"></div>
+      </div>
+      <div class="admin-toggle">
+        <label>🔒 Lock Room (no new joins)</label>
+        <div class="toggle" id="lockRoomToggle" onclick="toggleSetting(this,'lockRoom')"></div>
+      </div>
+      <div class="admin-toggle">
+        <label>✋ Allow Raise Hand</label>
+        <div class="toggle on" id="raiseHandToggle" onclick="toggleSetting(this,'raiseHand')"></div>
+      </div>
+      <div class="admin-toggle">
+        <label>📁 Allow Student File Share</label>
+        <div class="toggle on" id="fileShareToggle" onclick="toggleSetting(this,'fileShare')"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📢 Post Announcement</div>
+      <textarea class="ann-input mb-12" id="annInput" placeholder="Type your announcement here..."></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <button class="btn btn-primary btn-sm" onclick="postAnn(false)">📢 Post Normal</button>
+        <button class="btn btn-sm" style="background:var(--accent3);color:#000" onclick="postAnn(true)">⚠️ Post Important</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">👥 Manage Participants</div>
+      <div id="adminParticipantList">
+        <div class="participant">
+          <div class="avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">MO</div>
+          <div style="flex:1">
+            <div class="participant-name">Mr. Obed <span class="badge admin">Host</span></div>
+          </div>
+        </div>
+        <div class="participant">
+          <div class="avatar" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)">KA</div>
+          <div style="flex:1">
+            <div class="participant-name">Kwame A.</div>
+            <div class="participant-role">Student</div>
+          </div>
+          <div class="participant-actions">
+            <button class="mic-btn muted" title="Unmute" onclick="adminToggleMic(this)">🔇</button>
+            <button class="mic-btn" title="Remove" onclick="adminRemove(this)" style="background:rgba(239,68,68,0.1);border-color:var(--danger)">❌</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🔑 Admin Settings</div>
+      <div class="input-row mb-12">
+        <input type="text" id="newRoomName" placeholder="Change room/class name"/>
+        <button class="btn btn-outline btn-sm" onclick="changeRoomName()">Update</button>
+      </div>
+      <button class="btn btn-danger btn-sm" onclick="endClass()">⛔ End Class for Everyone</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ADMIN LOGIN MODAL -->
+<div class="modal-overlay" id="adminModal">
+  <div class="modal">
+    <h2>🛡️ Admin Login</h2>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Enter your admin password to access admin controls.</p>
+    <div class="input-row mb-12">
+      <input type="password" id="adminPass" placeholder="Password" onkeydown="if(event.key==='Enter')loginAdmin()"/>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-primary btn-sm" onclick="loginAdmin()">Login</button>
+      <button class="btn btn-outline btn-sm" onclick="closeAdminModal()">Cancel</button>
+    </div>
+    <p style="font-size:11px;color:var(--muted);margin-top:12px">Default password: <strong>admin123</strong></p>
+  </div>
+</div>
+
+<script>
+// ─── STATE ───────────────────────────────────────────────────────────────────
+let isAdmin = false;
+let timerInterval = null;
+let timerTotal = 0;
+let timerRemaining = 0;
+let timerRunning = false;
+let handRaised = false;
+let isDark = true;
+let votes = [3, 2];
+let totalVotes = 5;
+let hasVoted = false;
+let schedules = [];
+let files = [];
+let links = [];
+let announcements = [{text:'📌 Welcome to Academic Excellence Hub! Use the tabs above to join class, share files, and more.', important:true, time:'Just now'}];
+
+// ─── TABS ─────────────────────────────────────────────────────────────────────
+function switchTab(tab) {
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const tabs = document.querySelectorAll('.tab');
+  const tabMap = {home:0,classroom:1,files:2,schedule:3,poll:4,admin:5};
+  tabs[tabMap[tab]]?.classList.add('active');
+  document.getElementById('page-'+tab)?.classList.add('active');
+}
+
+// ─── THEME ────────────────────────────────────────────────────────────────────
+function toggleDark() {
+  isDark = !isDark;
+  document.body.classList.toggle('light', !isDark);
+}
+
+// ─── NOTIFICATION ─────────────────────────────────────────────────────────────
+function showNotif(text, type='info', icon='🔔', duration=4000) {
+  const n = document.getElementById('notif');
+  document.getElementById('notif-icon').textContent = icon;
+  document.getElementById('notif-text').textContent = text;
+  n.className = 'notif show ' + type;
+  setTimeout(() => n.classList.remove('show'), duration);
+}
+
+// ─── JOIN ROOM ────────────────────────────────────────────────────────────────
+function joinRoom(type) {
+  const roomName = 'AcademicExcellenceHub-' + Math.random().toString(36).substr(2,6).toUpperCase();
+  const jitsiUrl = type === 'video'
+    ? `https://meet.jit.si/${roomName}`
+    : `https://meet.jit.si/${roomName}#config.startWithVideoMuted=true`;
+  showNotif('Opening ' + (type==='video'?'Video':'Audio') + ' Class Room...', 'success', type==='video'?'🎥':'🎤');
+  setTimeout(() => {
+    window.open(jitsiUrl, '_blank');
+    showNotif('Class room opened! Share the link with your students.', 'info', '🔗');
+  }, 800);
+  // Animate online count
+  let c = parseInt(document.getElementById('onlineCount').textContent);
+  document.getElementById('onlineCount').textContent = c + Math.floor(Math.random()*10+5);
+}
+
+// ─── TIMER ────────────────────────────────────────────────────────────────────
+function setPreset(min) {
+  document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  timerTotal = min * 60;
+  timerRemaining = timerTotal;
+  updateTimerDisplay();
+  if(timerRunning) { clearInterval(timerInterval); timerRunning=false; }
+}
+function setCustomTimer() {
+  const v = parseInt(document.getElementById('customMin').value);
+  if(v>0) { timerTotal=v*60; timerRemaining=v*60; updateTimerDisplay(); }
+}
+function startTimer() {
+  if(timerRemaining<=0) return showNotif('Please set a timer duration first.','info','⏱️');
+  if(timerRunning) return;
+  timerRunning=true;
+  timerInterval=setInterval(() => {
+    timerRemaining--;
+    updateTimerDisplay();
+    const pct = timerRemaining/timerTotal;
+    const disp = document.getElementById('timerDisplay');
+    if(pct<=0.1) { disp.className='timer-display ending'; }
+    else if(pct<=0.25) { disp.className='timer-display warning'; }
+    else { disp.className='timer-display'; }
+    if(timerRemaining===300) showNotif('⚠️ 5 minutes remaining in class!','warning','⏰',6000);
+    if(timerRemaining===60) showNotif('⚠️ 1 minute left — please wrap up!','warning','🚨',6000);
+    if(timerRemaining<=0) {
+      clearInterval(timerInterval); timerRunning=false;
+      showNotif('🎓 Class time has ended! Please conclude the session.','warning','🏁',8000);
+    }
+  },1000);
+  showNotif('Timer started!','success','▶️');
+}
+function pauseTimer() {
+  if(timerRunning) { clearInterval(timerInterval); timerRunning=false; showNotif('Timer paused','info','⏸️'); }
+}
+function resetTimer() {
+  clearInterval(timerInterval); timerRunning=false;
+  timerRemaining=timerTotal;
+  updateTimerDisplay();
+  document.getElementById('timerDisplay').className='timer-display';
+}
+function updateTimerDisplay() {
+  const h=Math.floor(timerRemaining/3600);
+  const m=Math.floor((timerRemaining%3600)/60);
+  const s=timerRemaining%60;
+  document.getElementById('timerDisplay').textContent=`${pad(h)}:${pad(m)}:${pad(s)}`;
+}
+function pad(n){return n.toString().padStart(2,'0');}
+
+// ─── RAISE HAND ───────────────────────────────────────────────────────────────
+function toggleRaiseHand() {
+  handRaised = !handRaised;
+  const btn = document.getElementById('raiseHandBtn');
+  btn.classList.toggle('raised', handRaised);
+  showNotif(handRaised ? '✋ Hand raised! Lecturer notified.' : 'Hand lowered.', handRaised?'info':'success', handRaised?'✋':'👋');
+}
+
+// ─── FILES ────────────────────────────────────────────────────────────────────
+function getFileIcon(name) {
+  if(name.endsWith('.pdf')) return '📄';
+  if(name.match(/\.(jpg|jpeg|png|gif|webp)$/i)) return '🖼️';
+  if(name.match(/\.(docx|doc)$/i)) return '📝';
+  if(name.match(/\.(pptx|ppt)$/i)) return '📊';
+  if(name.match(/\.(mp4|mov)$/i)) return '🎬';
+  return '📎';
+}
+function handleFiles(e) { [...e.target.files].forEach(f => addFile(f.name, f.size)); }
+function dropFile(e) {
+  e.preventDefault();
+  document.getElementById('fileDrop').classList.remove('dragover');
+  [...e.dataTransfer.files].forEach(f => addFile(f.name, f.size));
+}
+function dragOver(e) { e.preventDefault(); document.getElementById('fileDrop').classList.add('dragover'); }
+function dragLeave(e) { document.getElementById('fileDrop').classList.remove('dragover'); }
+function addFile(name, size) {
+  const kb = (size/1024).toFixed(0);
+  const html = `<div class="file-item">
+    <div class="file-icon">${getFileIcon(name)}</div>
+    <div class="file-info">
+      <div class="file-name">${name}</div>
+      <div class="file-size">Shared by You • ${kb} KB</div>
+    </div>
+    <button class="file-del" onclick="removeFile(this)" title="Remove">🗑</button>
+  </div>`;
+  document.getElementById('fileList').insertAdjacentHTML('afterbegin',html);
+  showNotif(`📁 "${name}" shared with class!`, 'success', '📤');
+}
+function removeFile(btn) { btn.closest('.file-item').remove(); }
+function addLink() {
+  const v = document.getElementById('linkInput').value.trim();
+  if(!v) return;
+  const html = `<div class="file-item">
+    <div class="file-icon">🔗</div>
+    <div class="file-info"><div class="file-name"><a href="${v}" target="_blank" style="color:var(--accent)">${v}</a></div></div>
+    <button class="file-del" onclick="removeFile(this)">🗑</button>
+  </div>`;
+  document.getElementById('linkList').insertAdjacentHTML('beforeend',html);
+  document.getElementById('linkInput').value='';
+  showNotif('Link added!','success','🔗');
+}
+
+// ─── SCHEDULE ─────────────────────────────────────────────────────────────────
+function addSchedule() {
+  const title = document.getElementById('classTitle').value.trim();
+  const dt = document.getElementById('classDateTime').value;
+  const topic = document.getElementById('classTopic').value.trim();
+  if(!title||!dt) return showNotif('Please fill in title and date/time.','warning','⚠️');
+  const d = new Date(dt);
+  const day = d.getDate();
+  const month = d.toLocaleString('default',{month:'short'});
+  const time = d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  const html = `<div class="schedule-item">
+    <div class="schedule-date"><div class="day">${day}</div><div class="month">${month}</div></div>
+    <div class="schedule-info">
+      <h3>${title}</h3>
+      <p>🕐 ${time}${topic?' • '+topic:''}</p>
+    </div>
+    <span class="schedule-tag">Upcoming</span>
+  </div>`;
+  document.getElementById('scheduleList').insertAdjacentHTML('afterbegin',html);
+  document.getElementById('nextClass').textContent=title;
+  document.getElementById('nextClassSub').textContent=`${day} ${month} • ${time}`;
+  document.getElementById('classTitle').value='';
+  document.getElementById('classDateTime').value='';
+  document.getElementById('classTopic').value='';
+  showNotif('Class scheduled!','success','📅');
+}
+
+// ─── POLL ─────────────────────────────────────────────────────────────────────
+function vote(el, idx) {
+  if(hasVoted) return showNotif('You already voted!','info','🗳️');
+  hasVoted=true;
+  votes[idx]++;totalVotes++;
+  document.querySelectorAll('.poll-option').forEach((o,i) => {
+    o.classList.add('voted');
+    const pct=Math.round(votes[i]/totalVotes*100);
+    o.querySelector('.poll-bar').style.width=pct+'%';
+    o.querySelector('.poll-pct').textContent=pct+'%';
+  });
+  document.getElementById('pollVoteCount').textContent=totalVotes+' votes';
+  showNotif('Vote submitted!','success','✅');
+}
+function addPollOption() {
+  const c = document.querySelectorAll('.poll-opt-input').length+1;
+  const letters=['A','B','C','D','E'];
+  document.getElementById('pollOptionInputs').insertAdjacentHTML('beforeend',
+    `<div class="input-row mb-12"><input type="text" class="poll-opt-input" placeholder="Option ${letters[c-1]||c}"/></div>`);
+}
+function launchPoll() {
+  const q = document.getElementById('pollQuestion').value.trim();
+  const opts = [...document.querySelectorAll('.poll-opt-input')].map(i=>i.value.trim()).filter(Boolean);
+  if(!q||opts.length<2) return showNotif('Enter a question and at least 2 options.','warning','⚠️');
+  votes=opts.map(()=>0); totalVotes=0; hasVoted=false;
+  document.getElementById('pollQ').textContent=q;
+  const html=opts.map((o,i)=>`
+    <div class="poll-option" onclick="vote(this,${i})">
+      <div class="poll-bar" style="width:0%"></div>
+      <span class="poll-label">${o}</span>
+      <span class="poll-pct">0%</span>
+    </div>`).join('');
+  document.getElementById('pollOptions').innerHTML=html;
+  document.getElementById('pollVoteCount').textContent='0 votes';
+  showNotif('Poll launched!','success','🚀');
+}
+
+// ─── ADMIN ────────────────────────────────────────────────────────────────────
+function openAdminLogin() { document.getElementById('adminModal').classList.add('show'); }
+function closeAdminModal() { document.getElementById('adminModal').classList.remove('show'); }
+function loginAdmin() {
+  const pass = document.getElementById('adminPass').value;
+  if(pass==='admin123') {
+    isAdmin=true;
+    closeAdminModal();
+    document.getElementById('adminBadge').style.display='inline';
+    document.getElementById('adminTab').style.display='block';
+    document.getElementById('addScheduleCard').style.display='block';
+    document.getElementById('createPollCard').style.display='block';
+    showNotif('Admin access granted! 🛡️','success','✅');
+  } else {
+    showNotif('Wrong password. Try again.','warning','❌');
+  }
+}
+function toggleSetting(el, key) {
+  el.classList.toggle('on');
+  const on = el.classList.contains('on');
+  const msgs={muteAll:on?'All students muted 🔇':'Students unmuted 🎤',lockRoom:on?'Room locked 🔒':'Room unlocked 🔓',raiseHand:on?'Raise hand enabled ✋':'Raise hand disabled',fileShare:on?'File sharing enabled 📁':'File sharing disabled'};
+  showNotif(msgs[key]||'Setting updated','info','⚙️');
+}
+function postAnn(important) {
+  const text=document.getElementById('annInput').value.trim();
+  if(!text) return showNotif('Please type an announcement first.','warning','⚠️');
+  const html=`<div class="announcement${important?' important':''}">
+    <div class="ann-meta">Admin • Just now</div>
+    <div class="ann-text">${important?'⚠️ ':''}${text}</div>
+  </div>`;
+  document.getElementById('home-announcements').insertAdjacentHTML('afterbegin',html);
+  document.getElementById('annInput').value='';
+  showNotif('Announcement posted!','success','📢');
+  switchTab('home');
+}
+function adminToggleMic(btn) {
+  btn.classList.toggle('muted');
+  btn.textContent = btn.classList.contains('muted') ? '🔇' : '🎤';
+  showNotif(btn.classList.contains('muted')?'Student muted':'Student unmuted','info','🎤');
+}
+function adminRemove(btn) {
+  btn.closest('.participant').remove();
+  showNotif('Participant removed from class.','info','❌');
+}
+function changeRoomName() {
+  const v=document.getElementById('newRoomName').value.trim();
+  if(v) showNotif(`Room renamed to "${v}"!`,'success','✏️');
+}
+function endClass() {
+  if(confirm('End the class for ALL participants?')) {
+    showNotif('Class ended. All participants notified.','warning','⛔',6000);
+    resetTimer();
+  }
+}
+
+// Init timer display
+updateTimerDisplay();
+</script>
+</body>
+</html>
